@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react';
 import { api } from '@/lib/adminApi';
 import { BOOKING_STATUSES, formatDate, formatDateTime } from '@/lib/adminUi';
-import { ContactLinks, Pager, StatusBadge, useDebounced, useRemote } from '@/components/admin/parts';
+import { ContactLinks, ConfirmDelete, Pager, StatusBadge, useDebounced, useRemote } from '@/components/admin/parts';
 
 const STAT_ORDER = [
   ['pending', 'Pending'],
@@ -33,7 +33,15 @@ export default function EnquiriesPage() {
 
   return (
     <>
-      <h1 className="a-title">Enquiries</h1>
+      <div className="a-title-row">
+        <div>
+          <h1 className="a-title">Enquiries</h1>
+          {stats && <p className="a-muted a-subtitle">{stats.total} total enquiries</p>}
+        </div>
+        <button type="button" className="a-btn a-btn--ghost a-btn--sm" onClick={load}>
+          Refresh
+        </button>
+      </div>
 
       {stats && (
         <div className="a-stats">
@@ -78,6 +86,19 @@ export default function EnquiriesPage() {
             <option key={s}>{s}</option>
           ))}
         </select>
+        {(status || search) && (
+          <button
+            type="button"
+            className="a-btn a-btn--ghost a-btn--sm"
+            onClick={() => {
+              setStatus('');
+              setSearch('');
+              setPage(1);
+            }}
+          >
+            Clear
+          </button>
+        )}
       </div>
 
       {error && <div className="a-error">{error}</div>}
@@ -120,6 +141,7 @@ function EnquiryCard({ booking: b, open, onToggle, onChanged }) {
   }
 
   const setStatus = (status) => run(() => api(`/bookings/${b._id}`, { method: 'PATCH', body: { status } }));
+  const remove = () => run(() => api(`/bookings/${b._id}`, { method: 'DELETE' }));
   const addNote = (event) => {
     event.preventDefault();
     if (!note.trim()) return;
@@ -128,6 +150,8 @@ function EnquiryCard({ booking: b, open, onToggle, onChanged }) {
       setNote('');
     });
   };
+
+  const noteCount = b.notes?.length || 0;
 
   return (
     <article className={`a-item${open ? ' is-open' : ''}`}>
@@ -150,10 +174,26 @@ function EnquiryCard({ booking: b, open, onToggle, onChanged }) {
           email={b.email}
           waText={`Hello ${b.fullName}, this is Royal Horizon about your enquiry for ${b.tourName}.`}
         />
-        <button type="button" className="a-link" onClick={onToggle}>
-          {open ? 'Hide details' : 'Details'}
-        </button>
+        <div className="a-item__right-actions">
+          <select
+            className="a-select--sm"
+            value={b.status}
+            disabled={busy}
+            onChange={(e) => setStatus(e.target.value)}
+            aria-label={`Status for ${b.fullName}`}
+          >
+            {BOOKING_STATUSES.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+          <button type="button" className="a-link" onClick={onToggle}>
+            {open ? 'Hide details' : noteCount ? `Details (${noteCount})` : 'Details'}
+          </button>
+          <ConfirmDelete onConfirm={remove} busy={busy} />
+        </div>
       </div>
+
+      {!open && error && <div className="a-error" style={{ margin: '0 1.25rem 1rem' }}>{error}</div>}
 
       {open && (
         <div className="a-item__body">

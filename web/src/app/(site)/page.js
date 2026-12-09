@@ -22,6 +22,8 @@ export default async function HomePage() {
               alt="A shikara gliding across the still waters of Dal Lake, Srinagar"
               fill
               priority
+              fetchPriority="high"
+              loading="eager"
               sizes="100vw"
               style={{ objectFit: 'cover', objectPosition: 'center 62%' }}
             />
@@ -90,10 +92,10 @@ export default async function HomePage() {
           </div>
           <div className="dest-grid">
             {DESTINATIONS.map((d) => (
-              <div className="dest" key={d.name}>
-                <Image src={d.image} alt={d.name} fill sizes="(max-width: 700px) 100vw, 360px" style={{ objectFit: 'cover' }} />
+              <Link className="dest" href={`/destinations/${d.slug}`} key={d.slug}>
+                <Image src={d.image} alt={d.name} fill sizes="(max-width: 700px) calc(100vw - 2.5rem), 360px" style={{ objectFit: 'cover' }} />
                 <span>{d.name}</span>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

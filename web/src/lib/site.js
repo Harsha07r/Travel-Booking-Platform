@@ -6,8 +6,9 @@ export const SITE = {
   tagline: 'Curated journeys through Kashmir, Ladakh and the Himalayas',
   description:
     'Royal Horizon plans Kashmir, Ladakh and pilgrimage tours with comfortable stays, private vehicles and a team that is with you from the first call to the final drop-off.',
-  phones: ['+91 9070019992', '+91 7006927991'],
-  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP || '919103582173').replace(/\D/g, ''),
+  phones: ['+91 7006927991', '+91 9070019992'],
+  email: 'royalhorizontoursandtravels@gmail.com',
+  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP || '917006927991').replace(/\D/g, ''),
 };
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/$/, '');
@@ -18,12 +19,12 @@ export const waHref = (text = 'Hello Royal Horizon, I would like to plan a trip.
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const DESTINATIONS = [
-  { name: 'Dal Lake', image: '/images/dal-lake.webp' },
-  { name: 'Pahalgam', image: '/images/Pahalgam.webp' },
-  { name: 'Gulmarg Gondola', image: '/images/gondola.webp' },
-  { name: 'Sonamarg', image: '/images/sonamarg.webp' },
-  { name: 'Ladakh', image: '/images/ladakh.webp' },
-  { name: 'Vaishno Devi', image: '/images/vaishnodevi.webp' },
+  { slug: 'dal-lake', name: 'Dal Lake', image: '/images/dal-lake.webp' },
+  { slug: 'pahalgam', name: 'Pahalgam', image: '/images/Pahalgam.webp' },
+  { slug: 'gulmarg', name: 'Gulmarg Gondola', image: '/images/gondola.webp' },
+  { slug: 'sonamarg', name: 'Sonamarg', image: '/images/sonamarg.webp' },
+  { slug: 'ladakh', name: 'Ladakh', image: '/images/ladakh.webp' },
+  { slug: 'vaishno-devi', name: 'Vaishno Devi', image: '/images/vaishnodevi.webp' },
 ];
 
 export const OFFERINGS = [

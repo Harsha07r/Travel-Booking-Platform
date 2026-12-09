@@ -12,6 +12,7 @@ export default function TourImage({ image, fallbackAlt = '', sizes, priority = f
       fill
       sizes={sizes}
       priority={priority}
+      fetchPriority={priority ? 'high' : undefined}
       unoptimized={remote}
       style={{ objectFit: 'cover' }}
     />

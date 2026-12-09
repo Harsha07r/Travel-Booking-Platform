@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react';
 import { api } from '@/lib/adminApi';
 import { CONTACT_STATUSES, formatDateTime } from '@/lib/adminUi';
-import { ContactLinks, Pager, StatusBadge, useRemote } from '@/components/admin/parts';
+import { ContactLinks, ConfirmDelete, Pager, StatusBadge, useRemote } from '@/components/admin/parts';
 
 export default function MessagesPage() {
   const [status, setStatus] = useState('');
@@ -29,9 +29,27 @@ export default function MessagesPage() {
     }
   }
 
+  async function remove(id) {
+    setActionError('');
+    try {
+      await api(`/contact/${id}`, { method: 'DELETE' });
+      reload();
+    } catch (err) {
+      setActionError(err.message);
+    }
+  }
+
   return (
     <>
-      <h1 className="a-title">Messages</h1>
+      <div className="a-title-row">
+        <div>
+          <h1 className="a-title">Messages</h1>
+          {data?.pagination && <p className="a-muted a-subtitle">{data.pagination.total} messages</p>}
+        </div>
+        <button type="button" className="a-btn a-btn--ghost a-btn--sm" onClick={reload}>
+          Refresh
+        </button>
+      </div>
       <div className="a-toolbar">
         <select
           value={status}
@@ -69,14 +87,17 @@ export default function MessagesPage() {
               <p className="a-message">{c.message}</p>
               <div className="a-row a-row--between">
                 <ContactLinks phone={c.phone} email={c.email} waText={`Hello ${c.name}, this is Royal Horizon.`} />
-                <label className="a-field a-field--inline">
-                  Status
-                  <select value={c.status || 'New'} onChange={(e) => update(c._id, e.target.value)}>
-                    {CONTACT_STATUSES.map((s) => (
-                      <option key={s}>{s}</option>
-                    ))}
-                  </select>
-                </label>
+                <div className="a-item__right-actions">
+                  <label className="a-field a-field--inline">
+                    Status
+                    <select value={c.status || 'New'} onChange={(e) => update(c._id, e.target.value)}>
+                      {CONTACT_STATUSES.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <ConfirmDelete onConfirm={() => remove(c._id)} />
+                </div>
               </div>
             </div>
           </article>

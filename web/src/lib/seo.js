@@ -17,6 +17,12 @@ export function pageMeta({ title, description, path, image }) {
       type: 'website',
       images: [{ url: image || '/images/kashmir.webp' }],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: full,
+      description,
+      images: [image || '/images/kashmir.webp'],
+    },
   };
 }
 

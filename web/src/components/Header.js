@@ -6,6 +6,7 @@ import { useState } from 'react';
 const LINKS = [
   { href: '/tours', label: 'Tours' },
   { href: '/#destinations', label: 'Destinations' },
+  { href: '/guides', label: 'Guides' },
   { href: '/#reviews', label: 'Reviews' },
   { href: '/contact', label: 'Contact' },
 ];

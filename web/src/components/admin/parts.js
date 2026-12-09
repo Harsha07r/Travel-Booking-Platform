@@ -84,3 +84,35 @@ export function ContactLinks({ phone, email, waText }) {
     </span>
   );
 }
+
+export function ConfirmDelete({ onConfirm, busy = false, label = 'Remove' }) {
+  const [confirming, setConfirming] = useState(false);
+
+  if (!confirming) {
+    return (
+      <button type="button" className="a-link a-link--danger" disabled={busy} onClick={() => setConfirming(true)}>
+        {label}
+      </button>
+    );
+  }
+
+  return (
+    <span className="a-confirm">
+      <span>Remove?</span>
+      <button
+        type="button"
+        className="a-btn a-btn--sm a-btn--danger"
+        disabled={busy}
+        onClick={async () => {
+          await onConfirm();
+          setConfirming(false);
+        }}
+      >
+        Yes
+      </button>
+      <button type="button" className="a-link" disabled={busy} onClick={() => setConfirming(false)}>
+        Cancel
+      </button>
+    </span>
+  );
+}

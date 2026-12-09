@@ -61,6 +61,19 @@ export default async function TourPage({ params }) {
         { '@type': 'ListItem', position: 3, name: tour.title, item: url },
       ],
     },
+    ...(tour.faqs?.length
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: tour.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          },
+        ]
+      : []),
   ];
 
   return (

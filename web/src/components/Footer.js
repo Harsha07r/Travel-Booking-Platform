@@ -17,7 +17,7 @@ export default async function Footer() {
           </div>
 
           <div>
-            <h4>Popular tours</h4>
+            <h3>Popular tours</h3>
             <ul>
               {tours.slice(0, 6).map((t) => (
                 <li key={t.slug}>
@@ -28,7 +28,7 @@ export default async function Footer() {
           </div>
 
           <div>
-            <h4>Talk to us</h4>
+            <h3>Talk to us</h3>
             <ul>
               {SITE.phones.map((p) => (
                 <li key={p}>
@@ -36,9 +36,15 @@ export default async function Footer() {
                 </li>
               ))}
               <li>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </li>
+              <li>
                 <a href={waHref()} target="_blank" rel="noopener noreferrer">
                   Chat on WhatsApp
                 </a>
+              </li>
+              <li>
+                <Link href="/guides">Travel guides</Link>
               </li>
               <li>
                 <Link href="/contact">Send an enquiry</Link>

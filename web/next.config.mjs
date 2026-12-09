@@ -5,6 +5,12 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
+  experimental: {
+    inlineCss: true,
+  },
 
   // The admin panel calls /api/... on this same domain and Next forwards it to the backend.
   // That keeps the login cookies first-party, so they work in every browser.
