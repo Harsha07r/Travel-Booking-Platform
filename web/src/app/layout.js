@@ -29,6 +29,9 @@ export const metadata = {
     locale: 'en_IN',
     images: [{ url: '/images/kashmir.webp' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+  },
 };
 
 export const viewport = {

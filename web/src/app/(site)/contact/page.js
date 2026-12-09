@@ -32,6 +32,10 @@ export default function ContactPage() {
                 </li>
               ))}
               <li>
+                <small>Email</small>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </li>
+              <li>
                 <small>WhatsApp</small>
                 <a href={waHref()} target="_blank" rel="noopener noreferrer">
                   Message us
